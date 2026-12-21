@@ -129,7 +129,13 @@
   <div class="row">
     <div class="col-md-3">
       <div id="sidebar" class="bs-sidenav" role="complementary"><ul>
-<li><a class="reference internal" href="#">Labjacks</a></li>
+<li><a class="reference internal" href="#">Labjacks</a><ul>
+<li><a class="reference internal" href="#psychopy_labjack.labjacks.U3"><code class="docutils literal notranslate"><span class="pre">U3</span></code></a><ul>
+<li><a class="reference internal" href="#psychopy_labjack.labjacks.U3.setData"><code class="docutils literal notranslate"><span class="pre">U3.setData()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
   <li>
@@ -151,8 +157,38 @@
     </div>
     <div class="col-md-9 content">
       
-  <section id="labjacks">
-<h1>Labjacks<a class="headerlink" href="#labjacks" title="Link to this heading">¶</a></h1>
+  <section id="module-psychopy_labjack.labjacks">
+<span id="labjacks"></span><h1>Labjacks<a class="headerlink" href="#module-psychopy_labjack.labjacks" title="Link to this heading">¶</a></h1>
+<p>This provides a basic LabJack U3 class that can write a full byte of data,
+by extending the labjack python library u3.U3 class.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="psychopy_labjack.labjacks.U3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">psychopy_labjack.labjacks.</span></span><span class="sig-name descname"><span class="pre">U3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">autoOpen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psychopy_labjack.labjacks.U3" title="Link to this definition">¶</a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="psychopy_labjack.labjacks.U3.setData">
+<span class="sig-name descname"><span class="pre">setData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'big'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6701</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#psychopy_labjack.labjacks.U3.setData" title="Link to this definition">¶</a></dt>
+<dd><p>Write 1 byte of data to the U3 register address (EIO default)</p>
+<p>parameters:</p>
+<blockquote>
+<div><ul>
+<li><p>byte: the value to write (must be an integer 0:255)</p></li>
+<li><p>endian: [‘big’ or ‘small’] ignored from 1.84 onwards</p></li>
+<li><p>address: U3 register to write byte to. Both str and int constants
+are supported:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>‘FIO’ == 6700</p></li>
+<li><p>‘EIO’ == 6701 (default, accessed from DB15 breakout)</p></li>
+<li><p>‘CIO’ == 6702 (4 bits wide (0 - 15))</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 
 
@@ -175,7 +211,7 @@
           &copy; 2002-2018 <a href="https://www.peirce.org.uk/">Jonathan Peirce</a><br/>
           &copy; 2019 <a href="https://opensciencetools.org/">Open Science Tools Ltd.</a><br/><br/>
         PsychoPy<sup>®</sup> and Pavlovia<sup>®</sup> are registered trademarks of Open Science Tools Ltd.<br/>
-        Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.1.0.<br/><br/>
+        Created using <a href="http://sphinx-doc.org/">Sphinx</a> 9.2.0.<br/><br/>
     </span>
 
     <a href="http://www.nottingham.ac.uk/"><img src="_static/Nottingham Supported.png", alt="Uni of Nottingham" width=250></a>
