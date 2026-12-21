@@ -39,5 +39,11 @@ LabjackComponent = "psychopy_labjack.components.labjack:LabjackComponent"
 [project.entry-points."psychopy.hardware"]
 labjacks = "psychopy_labjack.labjacks"
 
+[project.entry-points."psychopy.demos.coder"]
+LabjackDemos = "psychopy_labjack.demos.coder:LabjackDemos"
+
 [tool.setuptools.packages.find]
-where = ["*.py", "*.png","*.svg",]
+include = ["psychopy_labjack*"]
+
+[tool.setuptools.package-data]
+psychopy_labjack = ["**/*.png", "**/*.svg"]
